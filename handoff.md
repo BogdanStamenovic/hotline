@@ -1,3 +1,6 @@
+> ## STATE 2026-12-03 ~00:40 CET (operator hotline-80, session hotline-a3) -- back from the 21:18Z game mode
+> - Clean return (relay inactive, BootCurrent 0003). keepalive revived the 7 never-sleep agents (idle). Nothing from him since "go into game mode". Claimed arch/anvil-circuits + arch/anvil-motion; micbridge (disabled) + surfsharkd left unclaimed. Armed: track-slot-0900 08:02Z poweroff.
+
 > ## TODO (his order, 2026-11-27 ~02:05 CET): trial2 is PAUSED, keep it as a TODO
 > - Bogdan paused trial2 (anvil's 2nd user team: folding armour-leg exoskeleton) "running low on usage" (msg 1575677684766343190, relayed by trial2-7f; Discord 429'd my re-check). Resume ONLY on his word.
 > - Handoff: ~/data/trial2/HANDOFF.md (design frozen on option 2; open with him: hand-assisted vs clockwork deploy; mech/struct mid-flight items listed). Resume = respawn 3 Opus specialists from ~/data/trial2/seeds/ (hotline --resume trial2-df/-10/-24 works only until ~11-30, records kept 3 days).

@@ -16859,3 +16859,11 @@ Restarted mid-uptime (up since 11-19 00:44), not a boot. Relayed instruction (ki
 - 2026-12-02T00:27Z nothing-phone1-78: cbrain1 offline since ~21:20Z 12-01 (tailnet + LAN), cause unknown. It rechecks at 09:00 and isn't paging him at night. Duties kept.
 - 2026-12-02T07:50Z device sweep: 62, 0 contradicted; cbrain1 still offline since ~21:20Z 12-01 (4 unknown, kept); arch 4 unknown, kept; 0 unclaimed. Root 3.3G (flat since yesterday), RAM 10.1G. Posted.
 - 2026-12-02T21:18Z his verified 1577796003061309623 'go into game mode': dry-run grub ok; busy = me, innovnation-89 (mid-thought, tree clean but uv.lock), calld GPU 102MiB. Ran gaming on --force.
+
+## 2026-12-03 00:33 CET -- operator hotline-80 (session hotline-a3): boot after the 21:18Z game mode
+- Gaming session ended cleanly: pigion :8797 active:false, rescues [], restart "asked locally (gamemoded arch)"; BootCurrent 0003; Arch up 00:33.
+- Discord: his last word is 21:18:01Z "go into game mode" (1577796003061309623). Nothing since. Read only the last 15 msgs per channel (his 11-23 warning: reading the deep backlog wedges the operator).
+- keepalive 00:36 revived 7 never-sleep agents in their registered cwds, all idle, no trust prompts. The stizem watchdog's "hotline --resume stizem-manager" note was NOT followed (wrong-cwd trap); keepalive covered it 2 min later in /home/bodas/data/stizem-manager. stizem-site-9a is on never-sleep but absent from the agent registry, so skipped.
+- innovnation-89 said "done, safe to cut" before the reboot: left asleep.
+- Devices: check 62 duties, 0 contradicted; cbrain1 (Nothing Phone) still unreachable, 4 duties kept unknown. discover: archserver/pigion/teamserbia 0 unclaimed. arch: claimed NEW arch/anvil-circuits + arch/anvil-motion (enabled ownbox user units, started 12-02 19:29). Not claimed: micbridge (laptop mic -> Windows over VBAN, user unit DISABLED, started 22:34 during gaming = session helper), surfsharkd (his VPN, as before). Registry Discord mirror 429'd; republishes on next write.
+- Overdue wake tasks fired at boot: stizem watchdog.sh + stizem-apps llmserver-poll. Armed: track-slot-0900 08:02Z then_do=poweroff (wol resume 08:00Z).
