@@ -1,3 +1,10 @@
+> **2026-12-03 15:40Z: GAME MODE on. His verified message 1578073006172012555: "turn on gaming mode and wake the agents still doing stuff after comming back".**
+> **ON RETURN, wake these three agents with `hotline --to NAME --no-wait --warrant <that record>`, saying "back from game mode, carry on":**
+> - **polikompas-legal** (~/data/polikompas/legal): two lost subagents to re-run: the minor-consent research (Serbian data-protection law, ZZPL) and the MANIFEST.tsv of sources. His last answer to it: "D1 c, D3 a, D5 b, D7 b, D8 b".
+> - **terenska-knjiga-32** (~/data/terenska-knjiga): his "keep going, merge the rest when they land". Nothing deployed; 4 tk-port workers were idle.
+> - **manager-19-9e** (~/data/manager-19): his "ok, public". Its gh-auth wait loop (tmux `ghref`) was already dead before the switch, so check whether the gh scope refresh ever finished. It warned: root disk 97%, 2.2 GB free.
+> Still open: the stale logind session 8 (pid 1788) is moot after the reboot; the wake guard fix (ignore State=closing) is still his call. Next armed poweroff: track-slot-0900 at 2026-12-04 08:02Z.
+
 > ## STATE 2026-12-03 ~08:55 CET (operator hotline-80, session hotline-a3) -- before the 08:02Z poweroff
 > - NEW TEAM polikompas (his order 1577860687156215991): manager/site/apps/security/legal in ~/data/polikompas/<role>; he explains the product in #agent-polikompas-manager (Serbian political news/comedy Instagram + site, research first). Stefan's example posts saved in ~/data/polikompas/brand/stefan-posts/ (objava 5/5 never arrived).
 > - use-computer handoff fix SHIPPED by use-computer-59 (62142f8, verified, idle): handoffs no longer queue behind wait_for; control handoff (tap) added. Running MCP servers keep old code until restarted; don't reap VD 'agent' while 'polikompas' PipeWire link chains through it.
