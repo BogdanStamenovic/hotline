@@ -1,3 +1,5 @@
+> **2026-12-04 00:51 CET: BACK from the 21:52Z game mode.** Clean return; keepalive revived the 7 never-sleep agents (idle). Nothing from him since "start game mode". Open with him: drop manager-18-c4 (and other idle managers) from never-sleep? Next poweroff track-slot-0900 2026-12-04 08:02Z. Root 2.2G free.
+
 > **2026-12-03 21:52Z: GAME MODE on.** His verified 1578166740125225102 "start game mode". Busy before switch: only the operator; all agents idle, no GPU jobs, docker inactive, grub by UUID. Nothing to wake on return (terenska + manager-19 idle waiting on his answers). Next armed poweroff: track-slot-0900 2026-12-04 08:02Z. Root 2.2G free.
 
 > **2026-12-03 16:40Z: BACK from game mode, wakes DONE.** manager-19-9e + terenska-knjiga-32 woken with warrant; both idle waiting on his answers (wrangler login, "code", blood group, lawyer). keepalive revived the 7 never-sleep agents. Next poweroff track-slot-0900 2026-12-04 08:02Z. Root 2.2G free.

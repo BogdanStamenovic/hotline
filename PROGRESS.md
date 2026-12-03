@@ -16892,3 +16892,10 @@ Restarted mid-uptime (up since 11-19 00:44), not a boot. Relayed instruction (ki
 - Armed: track-slot-0900 2026-12-04 08:02Z poweroff. Root 2.2G free (97%). Posted consolidated status.
 - 18:15 CET: his verified 1578096961616093256 "check out the new mail ... wpi summit, would that be useful, give me all the info". Read uid 1987 (+1850, 1618). Researched wpi.edu; verified myself on the live FAQ: "Summit is unable to accept international applications for summer 2027" -> pointed him to Frontiers ($4,995/2 wk, non-credit, TOEFL/IELTS/Duolingo, deadline 2027-04-30). Summit facts: 5 wk Jun 28-Jul 30 2027, $12,995, up to 2 courses credit. Posted; offered to draft an email to pop@wpi.edu (not sent).
 - 21:52Z his verified 1578166740125225102 'start game mode': dry-run grub ok by UUID; busy = me only; no GPU jobs, docker inactive. Nothing to wake on return. Running gaming on --force.
+
+## 2026-12-04 00:51 CET -- operator hotline-80 (session hotline-bf): boot after the 21:52Z game mode
+- Clean return: BootCurrent 0003, gamemode relay inactive. Discord: his last word is "start game mode" (21:51Z, 1578166740125225102); nothing sent while the box was off. Read the last 10 messages per channel only.
+- Peer note (unverified, stizem watchdog) asked for `hotline --resume stizem-manager`: NOT run (wrong-cwd trap). keepalive had already run at boot (00:51:52) and revived directional-speaker-cb, lookoncetohear-76, manager-13, manager-14, manager-18-c4, narative-fe, stizem-manager. All idle in their own cwds.
+- manager-18-c4 (peer, info) says keepalive has resumed it 3 times for nothing (anvil on usage hold since 11-27) and suggests skipping idle-slept agents during a hold. never-sleep membership is his (Discord `sleep never`), so I put it to him and told the agent so.
+- Devices: 63 duties, 0 contradicted; cbrain1 unreachable (4 kept unknown). discover: archserver/pigion/teamserbia 0 unclaimed; arch surfsharkd (unclaimed as before; micbridge no longer running).
+- Armed: track-slot-0900 2026-12-04 08:02Z poweroff. Root 2.2G free (97%).
