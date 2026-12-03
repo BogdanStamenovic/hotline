@@ -1,3 +1,5 @@
+> **2026-12-03 16:40Z: BACK from game mode, wakes DONE.** manager-19-9e + terenska-knjiga-32 woken with warrant; both idle waiting on his answers (wrangler login, "code", blood group, lawyer). keepalive revived the 7 never-sleep agents. Next poweroff track-slot-0900 2026-12-04 08:02Z. Root 2.2G free.
+
 > **2026-12-03 15:40Z: GAME MODE on. His verified message 1578073006172012555: "turn on gaming mode and wake the agents still doing stuff after comming back".**
 > **ON RETURN, wake these three agents with `hotline --to NAME --no-wait --warrant <that record>`, saying "back from game mode, carry on":**
 > - **polikompas-legal**: NOT doing stuff. It replied before the switch: tree clean and synced with origin, nothing running, already idle under its manager's stand-down. No wake needed.
