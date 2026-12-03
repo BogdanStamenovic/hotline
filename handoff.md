@@ -1,3 +1,8 @@
+> ## STATE 2026-12-03 ~08:55 CET (operator hotline-80, session hotline-a3) -- before the 08:02Z poweroff
+> - NEW TEAM polikompas (his order 1577860687156215991): manager/site/apps/security/legal in ~/data/polikompas/<role>; he explains the product in #agent-polikompas-manager (Serbian political news/comedy Instagram + site, research first). Stefan's example posts saved in ~/data/polikompas/brand/stefan-posts/ (objava 5/5 never arrived).
+> - use-computer handoff fix SHIPPED by use-computer-59 (62142f8, verified, idle): handoffs no longer queue behind wait_for; control handoff (tap) added. Running MCP servers keep old code until restarted; don't reap VD 'agent' while 'polikompas' PipeWire link chains through it.
+> - Sweep 07:50Z: 64/0 contradicted, arch asleep. Root 2.5G free.
+
 > ## STATE 2026-12-03 ~00:40 CET (operator hotline-80, session hotline-a3) -- back from the 21:18Z game mode
 > - Clean return (relay inactive, BootCurrent 0003). keepalive revived the 7 never-sleep agents (idle). Nothing from him since "go into game mode". Claimed arch/anvil-circuits + arch/anvil-motion; micbridge (disabled) + surfsharkd left unclaimed. Armed: track-slot-0900 08:02Z poweroff.
 
