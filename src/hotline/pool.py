@@ -30,7 +30,7 @@ import secrets
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from . import standin, tmuxen
 from .ccsocks import LiveSession
@@ -39,6 +39,9 @@ from .errors import HotlineError, SessionNotFound
 from .fresh import Narrator, Reply
 from .provenance import Origin
 from .router import Route, Router, Watch, describe, parse_utterance
+
+if TYPE_CHECKING:
+    from .agents import Agent
 
 log = logging.getLogger(__name__)
 
@@ -68,6 +71,11 @@ _NO = re.compile(
 # stand-in, so nothing is blocked on this, and a turn that takes forty minutes is
 # a turn whose answer is still worth delivering.
 RELAY_TIMEOUT = 3600.0
+
+# After the pre-sleep handoff turn ends, how long to watch for a message that
+# arrived during it and starts the next turn. Seconds: the queued message is
+# picked up as soon as the turn ends.
+HANDOFF_SETTLE = 3.0
 
 # How long a session hotline started may sit fully idle before it is put to
 # sleep: `sleep.IDLE_AFTER`. It used to be four hours of transcript silence,
@@ -178,6 +186,10 @@ class SessionPool:
         # saying a swap had happened.
         self.retired: dict[str, str] = {}
         self._reaper: asyncio.Task[None] | None = None
+        # Sessions being asked for a handoff before sleep, so the next sweep does
+        # not ask twice, and the tasks doing it, so they are not garbage-collected.
+        self._putting_down: set[str] = set()
+        self._handoff_tasks: set[asyncio.Task[None]] = set()
         self._shutting_down = False
         self._load_bindings()
 
@@ -271,17 +283,30 @@ class SessionPool:
         started, or one someone is attached to, is never a candidate. "Idle" is
         `sleep.busy_reason`: no turn running, no tool shell or subagent still
         working, for `sleep.IDLE_AFTER`. A message in its channel wakes it.
+
+        A registered agent is first asked to write its handoff (see
+        `sleep.request_handoff`), so a cold wake can start fresh from it instead
+        of reloading the whole context. That turn runs as its own task: it takes
+        up to `sleep.HANDOFF_TIMEOUT`, and the sweep must not wait on it.
         """
         from .agents import Registry
-        from .sleep import busy_reason, candidates
+        from .sleep import busy_reason, candidates, handoff_wanted
 
-        bound = {conv.own for conv in self.conversations.values() if conv.own}
-        bound |= {conv.attached_to for conv in self.conversations.values() if conv.attached_to}
-        for session, agent in candidates(self.router.sessions(), Registry(), bound, tmuxen.PREFIX):
+        for session, agent in candidates(
+            self.router.sessions(), Registry(), self._bound(), tmuxen.PREFIX
+        ):
+            if session.session_id in self._putting_down:
+                continue
             reason = busy_reason(session)
             if reason is not None:
                 continue
             who = agent.name if agent is not None else session.name
+            if agent is not None and handoff_wanted(session.session_id):
+                self._putting_down.add(session.session_id)
+                task = asyncio.create_task(self._handoff_then_sleep(session, agent))
+                self._handoff_tasks.add(task)
+                task.add_done_callback(self._handoff_tasks.discard)
+                continue
             log.info("putting %s to sleep (pid %s): fully idle", who, session.pid)
             if agent is None:
                 from .sleep import remember
@@ -289,6 +314,51 @@ class SessionPool:
                 remember(session)
             with contextlib.suppress(HotlineError, SessionNotFound, OSError):
                 await self.router.kill_session(str(session.pid))
+
+    def _bound(self) -> set[str]:
+        bound = {conv.own for conv in self.conversations.values() if conv.own}
+        bound |= {conv.attached_to for conv in self.conversations.values() if conv.attached_to}
+        return bound
+
+    async def _handoff_then_sleep(
+        self, session: LiveSession, agent: Agent
+    ) -> None:
+        """Ask for a handoff, then put the session to sleep unless it woke up meanwhile."""
+        from .sleep import _descriptor, request_handoff, seal, tool_children
+        from .stops import stop_stamp
+
+        try:
+            outcome = await request_handoff(session, agent)
+            if outcome == "timeout":
+                # Still busy: maybe a message arrived and it is real work now. Not
+                # killed; the next sweep finds it idle and sleeps it without asking.
+                log.warning("%s: handoff turn timed out; not putting it to sleep yet", agent.name)
+                return
+            # A message that arrived during the handoff turn starts another turn
+            # straight after it. Give it a moment to show, and keep it awake if so.
+            stops = stop_stamp(session.session_id)
+            await asyncio.sleep(HANDOFF_SETTLE)
+            desc = _descriptor(session.pid)
+            if (
+                desc.get("status", "idle") != "idle"
+                or stop_stamp(session.session_id) != stops
+                or tool_children(session.pid)
+                or session.name in self._bound()
+            ):
+                log.info("%s woke during its handoff turn; staying awake", agent.name)
+                return
+            log.info(
+                "putting %s to sleep (pid %s): fully idle, handoff %s",
+                agent.name, session.pid, outcome,
+            )
+            with contextlib.suppress(HotlineError, SessionNotFound, OSError):
+                await self.router.kill_session(str(session.pid))
+            if outcome == "written":
+                seal(session.session_id)
+        except Exception:
+            log.exception("putting %s to sleep failed", agent.name)
+        finally:
+            self._putting_down.discard(session.session_id)
 
     async def _forget(self, key: str) -> None:
         """Drop the binding. The session itself keeps running, and can be walked into."""
@@ -675,7 +745,7 @@ class SessionPool:
         exists. He gets the agent's own first words in its channel, where the
         rest of that conversation belongs anyway.
         """
-        from .agents import Agent, Registry
+        from .agents import Registry
         from .revive import brief_for, resumable
 
         registry = Registry()
