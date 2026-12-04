@@ -203,6 +203,7 @@ async def resume(
     *,
     cwd: str | None = None,
     channels: Any = None,
+    brief: Brief | None = None,
 ) -> Resumed:
     """Bring an agent back: a new session, seeded with what survives of the old.
 
@@ -228,7 +229,9 @@ async def resume(
     agent = registry.by_name(name)
     if agent is None:
         raise NoSuchAgent(f"no agent called {name!r}")
-    brief = brief_for(agent)
+    # A caller that already knows what to seed with passes it: a sleeping agent's
+    # wake brings its own, which must not read as a kill or a finished stint.
+    brief = brief if brief is not None else brief_for(agent)
     if brief is None:
         raise NothingToResumeFrom(
             f"{agent.name} left no handoff and its transcript is gone, "

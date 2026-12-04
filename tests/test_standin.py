@@ -232,10 +232,20 @@ async def test_orphaned_sessions_are_closed_eventually(
     await pool.reap()
     assert world.killed == []  # forgotten, but still running and attachable
 
-    # Four hours later, with nobody bound to it.
+    # Four hours later, with nobody bound to it. It is a registered agent, so it
+    # is asked for a handoff first (here the turn ends without one) and then put down.
     monkeypatch.setattr(time_module, "time", lambda: 1e12)
+    asked: list[str] = []
+
+    async def request_handoff(s, agent, timeout=0.0):
+        asked.append(agent.name)
+        return "no-file"
+
+    monkeypatch.setattr("hotline.sleep.request_handoff", request_handoff)
+    monkeypatch.setattr("hotline.pool.HANDOFF_SETTLE", 0.0)
     await pool.reap()
-    assert world.killed == [session]
+    await asyncio.gather(*pool._handoff_tasks)
+    assert asked and world.killed == [session]
     await pool.close()
 
 
