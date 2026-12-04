@@ -1,4 +1,4 @@
-> **2026-12-04 00:51 CET: BACK from the 21:52Z game mode.** Clean return; keepalive revived the 7 never-sleep agents (idle). Nothing from him since "start game mode". Open with him: drop manager-18-c4 (and other idle managers) from never-sleep? Next poweroff track-slot-0900 2026-12-04 08:02Z. Root 2.2G free.
+> **2026-12-04 01:15 CET: BACK from game mode; InnovNation night.** innovnation-89 woken (his "inovnation manager"; I first misspawned a blank innovation-manager, left idle). Mail saved for it. TODAY 08:02Z POWEROFF DISARMED for the 11:00 InnovNation test session; wake task rearm-poweroff-1204 re-arms at 11:30Z -- VERIFY track-slot-0900 then_do=poweroff after it. Semifinal 12-09, deck due 12-06 23:59. Open with him: drop idle managers from never-sleep? Root 2.2G free.
 
 > **2026-12-03 21:52Z: GAME MODE on.** His verified 1578166740125225102 "start game mode". Busy before switch: only the operator; all agents idle, no GPU jobs, docker inactive, grub by UUID. Nothing to wake on return (terenska + manager-19 idle waiting on his answers). Next armed poweroff: track-slot-0900 2026-12-04 08:02Z. Root 2.2G free.
 
