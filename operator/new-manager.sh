@@ -1,8 +1,8 @@
 #!/bin/bash
 # Spawn a standalone manager agent that answers directly to Bogdan in its own channel.
 # Usage: operator/new-manager.sh NAME DISCORD_MESSAGE_ID "his words"
-# Optional env: AGENT_DIR (cwd, default ~/data/NAME), SEED_FILE (replaces the blank-manager seed).
-# The message id is his request in #agent-hotline-80; it becomes the warrant.
+# Optional env: AGENT_DIR (cwd, default ~/data/NAME), SEED_FILE (replaces the blank-manager seed),
+# WARRANT_CHANNEL (channel id of his message; default #agent-hotline-80). The message becomes the warrant.
 set -euo pipefail
 name=$1 mid=$2 words=$3
 dir=${AGENT_DIR:-$HOME/data/$name}
@@ -28,7 +28,7 @@ You are $name: a standalone manager agent who answers DIRECTLY to Bogdan in your
 SEED
 fi
 guild=$(grep ^DISCORD_GUILD_ID .env | cut -d= -f2 | tr -d '"')
-hotline --to "$name" --no-wait --warrant "https://discord.com/channels/$guild/1541610683240554527/$mid" "$(cat "$seed")"
+hotline --to "$name" --no-wait --warrant "https://discord.com/channels/$guild/${WARRANT_CHANNEL:-1541610683240554527}/$mid" "$(cat "$seed")"
 rm -f "$seed"
 timeout 180 bash -c "until hotline --agents 2>/dev/null | grep -q '^$name '; do sleep 5; done"
 hotline --agents | grep "^$name "
