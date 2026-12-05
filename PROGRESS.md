@@ -16940,3 +16940,8 @@ Restarted mid-uptime (up since 11-19 00:44), not a boot. Relayed instruction (ki
 ### 09:00 CET: daily sweep, nl2cmd claimed, pm-maker2 evaluation found broken
 - Device sweep: 67 duties, 1 contradicted (hy350 off, expected). arch and cbrain1 unknown. Claimed archserver/nl2cmd (the nl2cmd.socket unit; its on-demand -llama and -proxy units stay unclaimed on purpose).
 - pm-maker2-eval-s3 reminder: weekly.sh has been OOM-killed at its 3G cap on every Monday since 11-02 (see pm-maker2-weekly.log). The S4 verdict (reminder fired 11-23) was never produced, an operator miss. The original session's transcript is gone. Spawned Opus builder pm-maker2-eval (tmux hl-pm-maker2-eval, parent hotline-80) to fix it and evaluate S3-2, S4-PRE-2 and S4-LIVE-2 under PREREG. Backstop wake task pm2-eval-backstop at +3h.
+
+### pm-maker2 verdicts (relayed from pm-maker2-9e, checked against origin/main dec0c8f and results/report_2026-12-05.md)
+- S3-2 KILL (-3.77c/share, 3,624 fills). S4-LIVE-2 KILL (-2.66c, 7,950 fills). S4-PRE-2 EXTEND (+7.01c [-3.75, +18.28], 130 fills, p 0.105). No PROMOTE.
+- My call: EXTEND is cumulative (days 0-56, second look), clarified in PREREG.md as a dated note. Wake task pm-maker2-eval-s4pre-1221 at 12-21 06:00Z (before the 09:02 poweroff). Backstop cancelled.
+- OOM cause: _e24 loaded each token's full history. Fixed to an asof window, peak 2.2 GB under the 3G cap.
