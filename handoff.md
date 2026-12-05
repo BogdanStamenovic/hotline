@@ -1,3 +1,5 @@
+> **2026-12-05 03:40 CET: track now = ONE assignment fae617ba (SBCs, Pi Zero class), his order 1578599159320154244.** Old 5 removed (backup ~/.local/share/track/backup-20261205-before-sbc). Poweroff re-arm is now wake task rearm-poweroff-1209b (12-09 11:00Z).
+
 > **2026-12-05 02:30 CET: BACK from game mode.** Clean (BootCurrent 0003). Nothing from him since "perfect now enter game mode". shell-assist-bench-4f resumed by hand as tmux hl-shell-assist-bench-4f in ~/data/shell-assist-bench (re-running its CPU microbench, reports to manager-20). All others idle. Poweroff DISARMED until rearm-poweroff-1209 (12-09 11:00Z). Root 2.0G free.
 
 > **2026-12-05 ~01:05 CET: GAME MODE on.** His verified 1578561960968982671 "perfect now enter game mode". Busy before switch: shell-assist-bench-4f (non-hl session, CPU bench, warned to checkpoint; tell it to rerun on return). show tool DONE (show-builder idle, verified). pfe-application submitted his PFE form; life-map work pending in ~/data/life-map. manager-20 new blank manager. Poweroff still DISARMED until rearm-poweroff-1209 (12-09 11:00Z). Nothing else to wake on return.
