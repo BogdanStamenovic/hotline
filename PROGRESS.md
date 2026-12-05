@@ -16945,3 +16945,8 @@ Restarted mid-uptime (up since 11-19 00:44), not a boot. Relayed instruction (ki
 - S3-2 KILL (-3.77c/share, 3,624 fills). S4-LIVE-2 KILL (-2.66c, 7,950 fills). S4-PRE-2 EXTEND (+7.01c [-3.75, +18.28], 130 fills, p 0.105). No PROMOTE.
 - My call: EXTEND is cumulative (days 0-56, second look), clarified in PREREG.md as a dated note. Wake task pm-maker2-eval-s4pre-1221 at 12-21 06:00Z (before the 09:02 poweroff). Backstop cancelled.
 - OOM cause: _e24 loaded each token's full history. Fixed to an asof window, peak 2.2 GB under the 3G cap.
+
+### System essay for Bogdan (his order 1578760598555066460, verified)
+- Wrote "How the whole system works" as a Claude Doc: https://claude.ai/artifact/SGwEtSnNAaxQpujP1DKvnk. It has 10 sections and a device-map diagram.
+- Facts came from 3 Sonnet Explore readers (hotline core, infrastructure tools, projects) plus live counts: 66 agents, 32 ownbox tools, 41 skills, 22 pending wake tasks, 7 devices, 67 duties.
+- Found that the anvil and narative READMEs are stale against their handoffs. The essay follows the handoffs.
