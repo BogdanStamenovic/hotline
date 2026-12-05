@@ -16936,3 +16936,7 @@ Restarted mid-uptime (up since 11-19 00:44), not a boot. Relayed instruction (ki
 ### 07:25 CET: morning-brief schedule vs the power plan
 - morning-brief (peer, verified against the live system): v2 delivered at 07:23. mb-run builds daily at 05:45Z. New fstab line 67 for /mnt/anchor-voice; verified and mounted.
 - Conflict: from 12-10 the 09:02 poweroff means the box is off at 06:45, so mb-run would not run. Added wake task mb-wake-0630 (WoL to a8:a1:59:fd:4d:13, daily at 05:30Z, owned by the server). Confirmed in pigion's wake list. It costs about 2.5 h of uptime a day; posted to Bogdan with the evening-build alternative.
+
+### 09:00 CET: daily sweep, nl2cmd claimed, pm-maker2 evaluation found broken
+- Device sweep: 67 duties, 1 contradicted (hy350 off, expected). arch and cbrain1 unknown. Claimed archserver/nl2cmd (the nl2cmd.socket unit; its on-demand -llama and -proxy units stay unclaimed on purpose).
+- pm-maker2-eval-s3 reminder: weekly.sh has been OOM-killed at its 3G cap on every Monday since 11-02 (see pm-maker2-weekly.log). The S4 verdict (reminder fired 11-23) was never produced, an operator miss. The original session's transcript is gone. Spawned Opus builder pm-maker2-eval (tmux hl-pm-maker2-eval, parent hotline-80) to fix it and evaluate S3-2, S4-PRE-2 and S4-LIVE-2 under PREREG. Backstop wake task pm2-eval-backstop at +3h.
