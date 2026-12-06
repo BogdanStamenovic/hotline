@@ -406,3 +406,15 @@ def _no_wait(real):
         return await real(0, *a, **kw)
 
     return sleep
+
+
+def test_a_listed_extra_guild_reaches_an_agent_channel(registry, monkeypatch) -> None:
+    """Bogdan's room with Duki lives in another guild ("Claude contacts", 12-06)."""
+    agent = registry.declare("sid-1", "builder", "a job")
+    agent.channel_id = AGENT_CHANNEL
+    registry.save()
+    monkeypatch.setenv("HOTLINE_EXTRA_GUILD_IDS", str(GUILD + 1))
+    assert Gate().permitted(msg(USER, AGENT_CHANNEL, GUILD + 1)) is True
+    assert Gate().permitted(msg(USER + 1, AGENT_CHANNEL, GUILD + 1)) is False, "author still gates"
+    assert Gate().permitted(msg(USER, CHANNEL, GUILD + 1)) is False, "only agent channels"
+    assert Gate().permitted(msg(USER, AGENT_CHANNEL, GUILD + 2)) is False, "only listed guilds"

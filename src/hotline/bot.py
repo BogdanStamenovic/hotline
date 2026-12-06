@@ -155,7 +155,15 @@ class HotlineBot(discord.Bot):
         if isinstance(message.channel, discord.DMChannel):
             return True
         if self.guild_id and (message.guild is None or message.guild.id != self.guild_id):
-            return False
+            # A guild named in HOTLINE_EXTRA_GUILD_IDS, and there only a channel
+            # the registry gives to a working agent: Bogdan's shared room with
+            # Duki lives in "Claude contacts" (12-06). Any other guild stays
+            # refused, and the author-id check above still gates every message.
+            extra = os.environ.get("HOTLINE_EXTRA_GUILD_IDS", "")
+            guilds = {int(x) for x in extra.replace(" ", "").split(",") if x.isdigit()}
+            if message.guild is None or message.guild.id not in guilds:
+                return False
+            return self._agent_for_text(message.channel.id) is not None
         if not self.channel_id or message.channel.id == self.channel_id:
             return True
         # An agent's own channel counts too. The author-id and guild checks above
