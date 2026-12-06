@@ -252,6 +252,21 @@ async def test_resume_reports_that_it_read_a_corpse(
     assert "KILLED" in resumed.brief.seed
 
 
+async def test_resume_without_discord_keeps_the_channel(
+    registry: Registry, spawns: list[dict], corpse: Path
+) -> None:
+    """A wake task's bare environment has no Discord. Not being able to check the
+    channel is not evidence it is gone (innovnation-89, twice on 12-06)."""
+    agent = registry.declare("sid-old", "data-f3", "mirror")
+    agent.channel_id = 4242
+    registry.save()
+
+    resumed = await revive.resume("data-f3", registry, channels=None)
+
+    assert resumed.agent.channel_id == 4242
+    assert Registry(registry.path).get("sid-new").channel_id == 4242, "kept on disk too"
+
+
 async def test_resume_carries_a_live_channel_over(
     registry: Registry, spawns: list[dict], corpse: Path
 ) -> None:

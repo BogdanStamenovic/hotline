@@ -155,6 +155,14 @@ def rehome(
     revived.granted_in = agent.granted_in
     registry.save()
 
+    if manager is None and revived.wants_channel and old_channel is not None:
+        # No Discord in this process (a wake task's bare environment) means the
+        # channel could not be checked, not that it is gone. Returning without it
+        # left innovnation-89 channel-less twice on 12-06: Bogdan's messages in
+        # its channel matched no agent and woke nothing.
+        revived.channel_id = old_channel
+        registry.save()
+        return revived
     if manager is None or not revived.wants_channel:
         return revived
     if old_channel is not None and manager.exists(old_channel):
