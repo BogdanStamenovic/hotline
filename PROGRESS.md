@@ -16967,3 +16967,6 @@ Restarted mid-uptime (up since 11-19 00:44), not a boot. Relayed instruction (ki
 
 ### 2026-12-06 23:35 — InnovNation mail check before the deck send
 Warrant 1579264584509030523 ("Check my email first for any new info"), relayed by innovnation-89, was verified. Checked INBOX, Spam and Sent since 12-05. One new relevant mail: uid 2022, from Luka Jegdić, 15:06, with 3 mentor questions (what the solution decides vs what the simulator gives; what happens when an obstacle fully blocks the path; why that panel/inverter detection method). This part of the presentation is at most 5 minutes. Saved to innovnation/docs/email/2022. Reported to innovnation-89 and Discord. Replied to nothing.
+
+### 2026-12-06 23:46 — Aleksandra's reply to the deck mail
+Warrant 1579267431883341897 ("take a look at the reply we got from her") was verified. Our deck mail (sent uid 324) went out at 23:38. Her reply, uid 2025, came at 23:40: the answers to the mentor's questions (Luka's 3, uid 2022) are missing and are due by 23:59 tonight. Saved to innovnation/docs/email/2025. Relayed to innovnation-89 and Discord. Replied to nothing.
