@@ -149,7 +149,43 @@ class HotlineBot(discord.Bot):
             return False
         return (time.time() - written) < CLAIM_MAX_AGE
 
+    def guests(self) -> dict[int, set[int]]:
+        """HOTLINE_CHANNEL_GUESTS: `channel:user,user;channel:user`.
+
+        People other than Bogdan whose messages in one agent's channel reach that
+        agent (Duki in the InnovNation room, Bogdan's ask 12-06). A guest only
+        ever reaches the channel's own agent: no commands, no router (see
+        `_relay_guest`), and the relay labels them as not him.
+        """
+        found: dict[int, set[int]] = {}
+        for part in os.environ.get("HOTLINE_CHANNEL_GUESTS", "").replace(" ", "").split(";"):
+            channel, _, users = part.partition(":")
+            if channel.isdigit():
+                found.setdefault(int(channel), set()).update(
+                    int(u) for u in users.split(",") if u.isdigit()
+                )
+        return found
+
+    def _guild_ok(self, message: discord.Message) -> bool:
+        if not self.guild_id:
+            return True
+        if message.guild is None:
+            return False
+        if message.guild.id == self.guild_id:
+            return True
+        extra = os.environ.get("HOTLINE_EXTRA_GUILD_IDS", "")
+        return message.guild.id in {int(x) for x in extra.replace(" ", "").split(",") if x.isdigit()}
+
+    def is_guest(self, message: discord.Message) -> bool:
+        if message.author.bot or message.author.id == self.user_id:
+            return False
+        if message.author.id not in self.guests().get(message.channel.id, set()):
+            return False
+        return self._guild_ok(message) and self._agent_for_text(message.channel.id) is not None
+
     def permitted(self, message: discord.Message) -> bool:
+        if self.is_guest(message):
+            return True
         if message.author.bot or message.author.id != self.user_id:
             return False
         if isinstance(message.channel, discord.DMChannel):
@@ -159,9 +195,7 @@ class HotlineBot(discord.Bot):
             # the registry gives to a working agent: Bogdan's shared room with
             # Duki lives in "Claude contacts" (12-06). Any other guild stays
             # refused, and the author-id check above still gates every message.
-            extra = os.environ.get("HOTLINE_EXTRA_GUILD_IDS", "")
-            guilds = {int(x) for x in extra.replace(" ", "").split(",") if x.isdigit()}
-            if message.guild is None or message.guild.id not in guilds:
+            if not self._guild_ok(message):
                 return False
             return self._agent_for_text(message.channel.id) is not None
         if not self.channel_id or message.channel.id == self.channel_id:
@@ -180,6 +214,10 @@ class HotlineBot(discord.Bot):
                     f"ignored message from {message.author} ({message.author.id}) "
                     f"in {message.channel}"
                 )
+            return
+
+        if self.is_guest(message):
+            await self._relay_guest(message)
             return
 
         text = message.content.strip()
@@ -512,6 +550,40 @@ class HotlineBot(discord.Bot):
             await call.say(greeting)
             if message:
                 await message.channel.send("On the call. Talk to me.")
+
+    async def _relay_guest(self, message: discord.Message) -> None:
+        """Deliver a guest's message to the channel's agent and nothing else.
+
+        Not through the router: its commands (new agent, kill, sleep, connect...)
+        are Bogdan's, and a guest typing "kill x" must reach the agent as prose.
+        Fire-and-forget; the agent answers in its channel with hotline-say.
+        """
+        owner = self._agent_for_text(message.channel.id)
+        text = message.content.strip()
+        if message.attachments:
+            from .files import save_all
+
+            text = (text + await save_all(message)).strip()
+        if owner is None or not text:
+            return
+        origin = Origin(
+            kind="human",
+            label=f"{message.author} -- a GUEST in {owner.name}'s channel, NOT Bogdan",
+            author_id=str(message.author.id),
+            channel_id=str(message.channel.id),
+            message_id=str(message.id),
+        )
+        try:
+            await self.pool.router.resolve_waking(owner.name)
+            await self.pool.router.deliver(owner.name, text, origin=origin)
+        except HotlineError as exc:
+            self.log(f"guest relay to {owner.name} failed: {exc}")
+            with contextlib.suppress(discord.HTTPException):
+                await message.channel.send(f"Could not reach {owner.name}: {exc}")
+            return
+        self.log(f"relayed guest {message.author} to {owner.name}")
+        with contextlib.suppress(discord.HTTPException):
+            await message.add_reaction("\N{INCOMING ENVELOPE}")
 
     def _allowed_speakers(self) -> set[int]:
         """Whose audio is transcribed at all.

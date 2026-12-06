@@ -418,3 +418,68 @@ def test_a_listed_extra_guild_reaches_an_agent_channel(registry, monkeypatch) ->
     assert Gate().permitted(msg(USER + 1, AGENT_CHANNEL, GUILD + 1)) is False, "author still gates"
     assert Gate().permitted(msg(USER, CHANNEL, GUILD + 1)) is False, "only agent channels"
     assert Gate().permitted(msg(USER, AGENT_CHANNEL, GUILD + 2)) is False, "only listed guilds"
+
+
+GUEST = USER + 7
+
+
+def test_a_listed_guest_reaches_only_that_agent_channel(registry, monkeypatch) -> None:
+    """Duki in the InnovNation room (Bogdan's ask, 12-06)."""
+    agent = registry.declare("sid-1", "builder", "a job")
+    agent.channel_id = AGENT_CHANNEL
+    registry.save()
+    monkeypatch.setenv("HOTLINE_CHANNEL_GUESTS", f"{AGENT_CHANNEL}:{GUEST}")
+    gate = Gate()
+    assert gate.is_guest(msg(GUEST, AGENT_CHANNEL, GUILD))
+    assert gate.permitted(msg(GUEST, AGENT_CHANNEL, GUILD))
+    assert not gate.permitted(msg(GUEST, CHANNEL, GUILD)), "not Bogdan's main channel"
+    assert not gate.permitted(msg(GUEST + 1, AGENT_CHANNEL, GUILD)), "only the listed user"
+    assert not gate.permitted(msg(GUEST, AGENT_CHANNEL, GUILD + 5)), "not from an unlisted guild"
+    assert not gate.is_guest(msg(USER, AGENT_CHANNEL, GUILD)), "Bogdan is never a guest"
+
+
+def test_a_guest_of_a_finished_agent_is_refused(registry, monkeypatch) -> None:
+    agent = registry.declare("sid-1", "builder", "a job")
+    agent.channel_id = AGENT_CHANNEL
+    registry.complete("sid-1")
+    monkeypatch.setenv("HOTLINE_CHANNEL_GUESTS", f"{AGENT_CHANNEL}:{GUEST}")
+    assert not Gate().permitted(msg(GUEST, AGENT_CHANNEL, GUILD))
+
+
+def test_a_guest_command_reaches_the_agent_as_prose_and_is_labelled(registry, monkeypatch) -> None:
+    """`kill x` from a guest must not reach the router; it goes to the agent, marked as not him."""
+    agent = registry.declare("sid-1", "builder", "a job")
+    agent.channel_id = AGENT_CHANNEL
+    registry.save()
+    monkeypatch.setenv("HOTLINE_CHANNEL_GUESTS", f"{AGENT_CHANNEL}:{GUEST}")
+    sent: list = []
+
+    class Router:
+        async def resolve_waking(self, spec):
+            return None
+
+        async def deliver(self, spec, text, origin=None):
+            sent.append((spec, text, origin))
+
+    class Pool:
+        router = Router()
+
+        async def ask(self, *a, **k):
+            raise AssertionError("a guest must never reach the router")
+
+    class Reacting(FakeMessage):
+        async def add_reaction(self, _e):
+            return None
+
+    gate = Gate()
+    gate.pool = Pool()
+    gate.page_outstanding = lambda: False
+    m = Reacting(author=FakeAuthor(id=GUEST), channel=FakeChannel(id=AGENT_CHANNEL),
+                 guild=FakeGuild(id=GUILD), content="kill builder")
+    m.attachments = []
+    m.id = 42
+    asyncio.run(gate.on_message(m))
+    assert len(sent) == 1
+    spec, text, origin = sent[0]
+    assert spec == "builder" and text == "kill builder"
+    assert origin.author_id == str(GUEST) and "NOT Bogdan" in origin.label
