@@ -16970,3 +16970,9 @@ Warrant 1579264584509030523 ("Check my email first for any new info"), relayed b
 
 ### 2026-12-06 23:46 — Aleksandra's reply to the deck mail
 Warrant 1579267431883341897 ("take a look at the reply we got from her") was verified. Our deck mail (sent uid 324) went out at 23:38. Her reply, uid 2025, came at 23:40: the answers to the mentor's questions (Luka's 3, uid 2022) are missing and are due by 23:59 tonight. Saved to innovnation/docs/email/2025. Relayed to innovnation-89 and Discord. Replied to nothing.
+
+### 2026-12-06 23:59 — NTP replies relayed; receipt confirmed
+I watched the inbox for innovnation-89. Two more mails came from Aleksandra:
+- uid 2026 at 23:50: "Tako je": the video plus the answers to the mentor's questions must fit in 5 minutes max.
+- uid 2027 at 23:58: receipt of the materials confirmed, on time; the semi-final is Wednesday 12-09.
+Both were saved under innovnation/docs/email/ and relayed to innovnation-89 and Discord. Replied to nothing. The watch ended after the deadline.
