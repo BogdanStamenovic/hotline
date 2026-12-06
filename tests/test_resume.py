@@ -300,6 +300,10 @@ async def test_a_discord_failure_keeps_the_session_and_says_so(
 
     assert resumed.channel_error == "discord said no"
     assert resumed.agent.session_id == "sid-new", "the record still moved onto the new session"
+    # A failed check proves nothing about the channel; innovnation-89 lost its
+    # channel this way on 12-06 and hotline-say refused to post.
+    assert resumed.agent.channel_id == 4242
+    assert Registry(registry.path).get("sid-new").channel_id == 4242, "kept on disk too"
 
 
 async def test_resume_refuses_an_unknown_name(registry: Registry, spawns: list[dict]) -> None:

@@ -250,6 +250,14 @@ async def resume(
         # failure is carried out rather than logged and forgotten.
         channel_error = str(exc)
         revived = registry.declare(session.session_id, agent.name, agent.task)
+        # A failed Discord call proves nothing about the old channel, so keep its
+        # id. Dropping it left innovnation-89 channel-less after a wake (12-06):
+        # hotline-say refused, and a re-declare would have minted a duplicate.
+        # If the channel really is gone, the next declare's existence check
+        # recreates it.
+        if had is not None and revived.channel_id is None:
+            revived.channel_id = had
+            registry.save()
 
     return Resumed(
         agent=revived,
