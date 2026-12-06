@@ -16950,3 +16950,8 @@ Restarted mid-uptime (up since 11-19 00:44), not a boot. Relayed instruction (ki
 - Wrote "How the whole system works" as a Claude Doc: https://claude.ai/artifact/SGwEtSnNAaxQpujP1DKvnk. It has 10 sections and a device-map diagram.
 - Facts came from 3 Sonnet Explore readers (hotline core, infrastructure tools, projects) plus live counts: 66 agents, 32 ownbox tools, 41 skills, 22 pending wake tasks, 7 devices, 67 duties.
 - Found that the anvil and narative READMEs are stale against their handoffs. The essay follows the handoffs.
+
+## 2026-12-06: printer found, 7 setlists printed; NTP mail pulled for innovnation-89
+
+- **Print (Bogdan 1578772613092606093, verified).** The LAN scan and mDNS saw no printer: the HP M236dw at 192.168.1.176 is invisible while it sleeps. He sent a photo of its info report. I added CUPS queue `HP_M236dw` (`lpadmin -m everywhere`, ipp://192.168.1.176/ipp/print, A4 default) and printed 7 copies of ~/print/2026-12-05-setlista/setlista.pdf (job HP_M236dw-1 completed). CUPS was stopped again; the queue persists. Recipe is in the memory note home-printer-hp-m236dw.
+- **NTP mail (innovnation-89 relayed it; the warrant is Bogdan 1578964547388313794, verified: "ask hotline to get you all the emails regarding everything about ntp").** I searched INBOX, Sent, All Mail and Spam since 12-01. New mail saved under ~/data/innovnation/docs/email (local-only): inbox 2001, 2006, 2008 (a Forms receipt, possibly unrelated), 2013 (carries a zip, not extracted); sent-321, sent-322, sent-323. Delasol, govvpn, "Nacionalna AI" and Kremić had no new hits.
