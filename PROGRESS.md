@@ -16991,3 +16991,5 @@ morning-brief flagged it: 236 MB free. I cleared regenerable caches (uv prune, n
 
 ### 2026-12-07 12:05 — govvpn 12:01 drops explained
 govvpn-watch.runs shows no runs from 09:59:58 to 12:01:13 (and 06:38 to 07:45). Cause: wake's run_once fires due tasks serially, and morning-brief's mb-play (10:00, `play --wait-until 12:00`, timeout 3h) and mb-run (06:45, up to 90m) hold the loop. The keepalive stops, the gateway idles the VPN out, and the watcher re-logs in at 12:01. I asked morning-brief to detach (`setsid -f`, as pmfed does), and asked Bogdan whether wake should fire concurrently. This explains the open item "Idle Timeout despite keepalive".
+
+- 23:48 CET 12-07: his verified 1579630556256141373 "I need a new manager agent". Spawned manager-22 via operator/new-manager.sh (Opus, ~/data/manager-22, hl-manager-22). Registered and ready. Told him manager-20 is still unused.
