@@ -16979,3 +16979,10 @@ Both were saved under innovnation/docs/email/ and relayed to innovnation-89 and 
 
 ### 2026-12-07 02:10 — root disk at 100%
 morning-brief flagged it: 236 MB free. I cleared regenerable caches (uv prune, npm, the chrome-headless/epiphany/electron caches, and /tmp/claude-1000 files older than 3 days), which brought it to ~940 MB. No single culprit. I listed the bigger candidates for Bogdan and am waiting on his choice. A slip: I moved voice-isolation/.venv-nemo assuming it was on root, but ~/data/voice-isolation is a symlink to /mnt/offload (du with a trailing slash follows it). I restored it and checked that python runs from the original path. Lesson: run `ls -ld` before attributing du numbers.
+
+### 2026-12-07 02:15 — deleted rust, classwatch, wa-call (Bogdan 1579303361310625863, verified)
+- `rustup self uninstall -y` removed ~/.rustup and ~/.cargo.
+- `ownbox uninstall classwatch --yes` and `ownbox uninstall wa-call --yes` removed the units, checkouts and venvs. There was no wa-call session to unlink.
+- Dropped the device duty archserver/classwatch-asr.
+- Root free went from 940M to 6.6G.
+- Kept: the source repos in ~/data, ~/.config/classwatch, the huggingface cache. ~/.zshrc still has $HOME/.cargo/bin in its path array; it's harmless and his file, so left as is.
