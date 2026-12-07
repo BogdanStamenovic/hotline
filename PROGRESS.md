@@ -16988,3 +16988,6 @@ morning-brief flagged it: 236 MB free. I cleared regenerable caches (uv prune, n
 - Kept: the source repos in ~/data, ~/.config/classwatch, the huggingface cache. ~/.zshrc still has $HOME/.cargo/bin in its path array; it's harmless and his file, so left as is.
 
 - 02:46 CET: his verified 1579312515400073359 "Ii need a new manager". Spawned manager-21 via operator/new-manager.sh (Opus, ~/data/manager-21, hl-manager-21, blank seed, warrant attached). Registered; waiting for his direction in #agent-manager-21.
+
+### 2026-12-07 12:05 — govvpn 12:01 drops explained
+govvpn-watch.runs shows no runs from 09:59:58 to 12:01:13 (and 06:38 to 07:45). Cause: wake's run_once fires due tasks serially, and morning-brief's mb-play (10:00, `play --wait-until 12:00`, timeout 3h) and mb-run (06:45, up to 90m) hold the loop. The keepalive stops, the gateway idles the VPN out, and the watcher re-logs in at 12:01. I asked morning-brief to detach (`setsid -f`, as pmfed does), and asked Bogdan whether wake should fire concurrently. This explains the open item "Idle Timeout despite keepalive".
