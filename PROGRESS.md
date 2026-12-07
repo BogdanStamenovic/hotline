@@ -16976,3 +16976,6 @@ I watched the inbox for innovnation-89. Two more mails came from Aleksandra:
 - uid 2026 at 23:50: "Tako je": the video plus the answers to the mentor's questions must fit in 5 minutes max.
 - uid 2027 at 23:58: receipt of the materials confirmed, on time; the semi-final is Wednesday 12-09.
 Both were saved under innovnation/docs/email/ and relayed to innovnation-89 and Discord. Replied to nothing. The watch ended after the deadline.
+
+### 2026-12-07 02:10 — root disk at 100%
+morning-brief flagged it: 236 MB free. I cleared regenerable caches (uv prune, npm, the chrome-headless/epiphany/electron caches, and /tmp/claude-1000 files older than 3 days), which brought it to ~940 MB. No single culprit. I listed the bigger candidates for Bogdan and am waiting on his choice. A slip: I moved voice-isolation/.venv-nemo assuming it was on root, but ~/data/voice-isolation is a symlink to /mnt/offload (du with a trailing slash follows it). I restored it and checked that python runs from the original path. Lesson: run `ls -ld` before attributing du numbers.
