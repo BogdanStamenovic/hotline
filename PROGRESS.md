@@ -16986,3 +16986,5 @@ morning-brief flagged it: 236 MB free. I cleared regenerable caches (uv prune, n
 - Dropped the device duty archserver/classwatch-asr.
 - Root free went from 940M to 6.6G.
 - Kept: the source repos in ~/data, ~/.config/classwatch, the huggingface cache. ~/.zshrc still has $HOME/.cargo/bin in its path array; it's harmless and his file, so left as is.
+
+- 02:46 CET: his verified 1579312515400073359 "Ii need a new manager". Spawned manager-21 via operator/new-manager.sh (Opus, ~/data/manager-21, hl-manager-21, blank seed, warrant attached). Registered; waiting for his direction in #agent-manager-21.
