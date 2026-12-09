@@ -23,6 +23,7 @@ it cannot confirm is an agent channel, so a bug in the caller cannot take out
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 import urllib.error
@@ -79,6 +80,12 @@ def dressed(name: str) -> str:
     is_bed = head == "asleep" and (not tail or tail.isdigit())
     icon = ICONS["asleep"] if plain.endswith(" · asleep") or is_bed else ICONS.get(bare(plain), DEFAULT_ICON)
     return f"{icon} {plain}"
+
+
+def extra_guild_ids() -> list[int]:
+    """Guilds besides the home one whose agent channels hotlined listens to."""
+    raw = os.environ.get("HOTLINE_EXTRA_GUILD_IDS", "")
+    return [int(g) for g in raw.replace(",", " ").split() if g.strip().isdigit()]
 
 
 class Channels:
@@ -294,9 +301,28 @@ class Channels:
         still has a perfectly good one.
         """
         try:
-            return any(int(c["id"]) == int(channel_id) for c in self.all())
+            if any(int(c["id"]) == int(channel_id) for c in self.all()):
+                return True
         except HotlineError:
             return False
+        # An agent's channel may live in a guild named in HOTLINE_EXTRA_GUILD_IDS
+        # (the Bogdan + Duki room in "Claude contacts", 12-06), and the bot
+        # listens there. Checking only the home guild read that room as deleted
+        # on every fresh wake, and `rehome` then pointed the agent back at its
+        # old home-guild channel by name: on 12-09 two of his questions in the
+        # room matched no agent and were dropped mid-pitch.
+        for guild in extra_guild_ids():
+            try:
+                listing = self._call(f"/guilds/{guild}/channels")
+            except HotlineError:
+                # Unanswered is not deleted: keep the channel rather than mint
+                # or reassign one on a failed lookup.
+                return True
+            if isinstance(listing, list) and any(
+                int(c["id"]) == int(channel_id) for c in listing
+            ):
+                return True
+        return False
 
     def delete(self, channel_id: int, force: bool = False) -> bool:
         """Delete a channel hotline owns. Refuses anything else.

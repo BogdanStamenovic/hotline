@@ -144,3 +144,19 @@ def test_from_env_needs_both_a_token_and_a_guild() -> None:
     assert from_env({"HOTLINE_BOT_TOKEN": "t"}) is None
     assert from_env({"HOTLINE_BOT_TOKEN": "t", "DISCORD_GUILD_ID": "nonsense"}) is None
     assert from_env({"HOTLINE_BOT_TOKEN": "t", "DISCORD_GUILD_ID": "42"}) is not None
+
+
+def test_a_channel_in_an_extra_guild_still_exists(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The Bogdan + Duki room lives in another guild; reading it as deleted made a
+    fresh wake repoint innovnation-89 at its old channel (12-09)."""
+    listings = {
+        "/guilds/42/channels": [{"id": "1", "name": "general", "type": TEXT}],
+        "/guilds/77/channels": [{"id": "500", "name": "innovnation-89", "type": TEXT}],
+    }
+    monkeypatch.setattr(Channels, "_call", lambda self, p, m="GET", b=None: listings[p])
+    monkeypatch.setenv("HOTLINE_EXTRA_GUILD_IDS", "77")
+    ch = Channels("token", 42)
+    assert ch.exists(500) and ch.exists(1)
+    assert not ch.exists(999)
+    monkeypatch.delenv("HOTLINE_EXTRA_GUILD_IDS")
+    assert not ch.exists(500)
