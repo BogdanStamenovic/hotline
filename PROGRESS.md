@@ -17050,3 +17050,5 @@ govvpn-watch.runs shows no runs from 09:59:58 to 12:01:13 (and 06:38 to 07:45). 
 
 ### 2026-12-10 — root at 98%: no held space, just full
 kinreply-manager asked whether a watcher held deleted files on /. No: /tmp is tmpfs, so its 1.2G /tmp cleanup freed RAM, not disk. Test: deleting a 100M file in ~/.cache freed exactly 100M on /. Held-deleted on / is 0.02G (postgres). provenance's last mount mark is /dev/shm (mnt 42). Root breakdown: /home/bodas 39G (~/data 17-19G, .local/share 5G incl. ownbox 3.3G, .cache 4-5G incl. uv 2.2G), /usr 12G, /opt 6.6G, /var 2.5G; stable at 1.5G free. Asked Bogdan about uv cache clean (~2.2G) and the idle node_modules (~2.3G).
+
+kinreply-site added ~/.npm 0.3G and Playwright 0.7G (maybe unused by KinReply); its uv 3.5G is gross, only 1.9G is single-linked. KinReply npm cache moved to /mnt/offload. Folded into the pending root-cleanup question.
