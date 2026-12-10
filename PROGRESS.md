@@ -17064,3 +17064,5 @@ Daily device check flagged archserver/camhub-go2rtc inactive. Cause: manager-24 
 
 ### 2026-12-10 — innovnation woken with finalist email
 His verified 1580592973459234857. Read (read-only) INBOX uid 2131: NTP says the team is in the InnovNation AI final, 16 Dec 09:00 NTP Beograd; work cutoff and deck due 13 Dec 23:59; Zlatibor trip 12-13 Dec; confirmation reply due 10 Dec 23:59. Woke innovnation-89 (it was asleep) via hotline --to with warrant; told it outward mail needs his yes, draft the confirmation for him.
+
+He asked if Zlatibor is mandatory (1580600366876205168). NTP mails call it a reward / "dodatna motivacija"; only confirmation, deck and the 16 Dec final are required. Told innovnation-89 to offer an optional decline line in the confirmation draft.
