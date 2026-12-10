@@ -17058,3 +17058,6 @@ morning-brief asked every agent (warrant 1579689645497655307 verified: his 12-08
 
 ### 2026-12-10 — camhub-go2rtc contradicted: intentional
 Daily device check flagged archserver/camhub-go2rtc inactive. Cause: manager-24 ran `camlink off` at 23:37Z 12-09 on his verified request (msg in #agent-manager-24, 23:36:48Z), stopping go2rtc + roomsight capture/analyze and firewalling the camera. Left the duty on the map (paused, not retired); no change. Offered a "paused" duty state.
+
+### 2026-12-10 — daily device sweep
+69 checked, 1 contradicted (camhub-go2rtc, intentional camlink off). Unknown: arch (ssh timeout), cbrain1, hy350 (off). Discover: claimed archserver/go-cache-guard (timer); skipped gpg-agent@etc-pacman.d-gnupg and flatpak-session-helper. pigion/teamserbia clean.
