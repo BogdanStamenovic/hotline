@@ -17061,3 +17061,6 @@ Daily device check flagged archserver/camhub-go2rtc inactive. Cause: manager-24 
 
 ### 2026-12-10 — daily device sweep
 69 checked, 1 contradicted (camhub-go2rtc, intentional camlink off). Unknown: arch (ssh timeout), cbrain1, hy350 (off). Discover: claimed archserver/go-cache-guard (timer); skipped gpg-agent@etc-pacman.d-gnupg and flatpak-session-helper. pigion/teamserbia clean.
+
+### 2026-12-10 — innovnation woken with finalist email
+His verified 1580592973459234857. Read (read-only) INBOX uid 2131: NTP says the team is in the InnovNation AI final, 16 Dec 09:00 NTP Beograd; work cutoff and deck due 13 Dec 23:59; Zlatibor trip 12-13 Dec; confirmation reply due 10 Dec 23:59. Woke innovnation-89 (it was asleep) via hotline --to with warrant; told it outward mail needs his yes, draft the confirmation for him.
