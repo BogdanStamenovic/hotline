@@ -17072,3 +17072,6 @@ Wrote note.md (same verified warrant). Root now 1.1G free (99%); InnovNation con
 
 ### 2026-12-11 — empty device alert fixed; daily sweep
 The daily device-check alert had an empty list: --changes-only exits 1 while camhub stays contradicted, but prints no change. Guarded with [ -n "$bad" ] (hotline-registry c8ca80c, pushed; tested negative + positive with a stub hotline). My stub test ran the check with a PATH lacking ~/.local/bin, so show/prusa-connect/morning-brief-daily briefly flipped to contradicted and back (2 admin republishes). Sweep: 70 checked, only camhub (intentional); arch/cbrain1/hy350 unknown; nothing new to claim.
+
+### 2026-12-11 — waiting on his instructions
+He sent "Pojmovi Srbije - nema karta.pdf" (2-page gymnasium year-3 blank-map term list: lowlands, sands/loess plateaus, ~70 mountains, paleovolcanism, gorges, caves, rivers, lakes, spas) with "wait for further instructions" (1580906170070077560). Read it, doing nothing until he says what it is for.
