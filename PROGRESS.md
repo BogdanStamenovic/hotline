@@ -17069,3 +17069,6 @@ He asked if Zlatibor is mandatory (1580600366876205168). NTP mails call it a rew
 
 ### 2026-12-11 — morning brief note
 Wrote note.md (same verified warrant). Root now 1.1G free (99%); InnovNation confirmation sent from his Gmail 12-10 20:13 (Sent uid 332). Decisions listed: root cleanup, provenance builder, paused duty state.
+
+### 2026-12-11 — empty device alert fixed; daily sweep
+The daily device-check alert had an empty list: --changes-only exits 1 while camhub stays contradicted, but prints no change. Guarded with [ -n "$bad" ] (hotline-registry c8ca80c, pushed; tested negative + positive with a stub hotline). My stub test ran the check with a PATH lacking ~/.local/bin, so show/prusa-connect/morning-brief-daily briefly flipped to contradicted and back (2 admin republishes). Sweep: 70 checked, only camhub (intentional); arch/cbrain1/hy350 unknown; nothing new to claim.
