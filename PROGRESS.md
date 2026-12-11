@@ -17081,3 +17081,5 @@ His 1580906355613761710 "print all of these": started CUPS (disabled by default)
 
 ### 2026-12-11 — pm-release-race verdict: KILL
 Wake prr-verdict: report_2026-12-11 hit 4 primary days, KILL (median t_detect 67.8s, $0/event, 2 wrong + 2 unparsed). Session 88551f04 not resumable (no transcript or record), so I published the final page myself: https://claude.ai/artifact/B5HVusaVy2oDkQ58rJgR2j; filed in KB; HANDOFF updated (pm-release-race 6018834, pushed). Oracle at T+2s about $286/event. Asked whether to stop prr-rec.service and the prr-weekly wake.
+
+Stopped on his verified "stop them" (1580978502503768065): prr-rec.service disabled --now, wake prr-weekly cancelled, duty archserver/prr-rec dropped (retired). Data in /mnt/windows/ml/pm-release-race and the repo are untouched.
