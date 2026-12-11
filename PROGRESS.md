@@ -17090,3 +17090,9 @@ usage-review posted its review in #agent-usage-review: weekly 54% (on pace for ~
 
 ### 2026-12-11 — worker narration rule
 usage-review edited CLAUDE.md §2 on his verified 1580984234271834157 (workers post only at big milestones; managers narrate constantly). Not fanned out: only kinreply-manager/kinreply-llm/usage-review are live, and sleeping sessions load the new CLAUDE.md on wake. Flagged that "declared with --parent" also catches the operator-spawned standalone managers (parent hotline-80); asked usage-review to exempt them. The hotline-say reminder idea is not built (same trap).
+
+## 2026-12-11 18:45Z — poweroffs cancelled until InnovNation freeze
+- innovnation-89 relayed Bogdan (verified 1581018284277633025): "the powerpffs are canceled till end of submition time" (13.12 23:59 CET).
+- Only poweroff source: track slot 09:00 (wake track-slot-0900, then_do=poweroff). `track reschedule fae617ba --no-then-poweroff` → then_do empty, daily run kept. No timers or cron poweroffs.
+- Restore: wake 4f2a49ced7fc4ee88f12890a646cc703 at 2026-12-13 23:05Z runs `track reschedule fae617ba --then-poweroff` and pings hotline-80.
+- Confirmed to innovnation-89; posted to Discord.
