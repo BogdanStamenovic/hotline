@@ -17075,3 +17075,6 @@ The daily device-check alert had an empty list: --changes-only exits 1 while cam
 
 ### 2026-12-11 — waiting on his instructions
 He sent "Pojmovi Srbije - nema karta.pdf" (2-page gymnasium year-3 blank-map term list: lowlands, sands/loess plateaus, ~70 mountains, paleovolcanism, gorges, caves, rivers, lakes, spas) with "wait for further instructions" (1580906170070077560). Read it, doing nothing until he says what it is for.
+
+### 2026-12-11 — printed the blank-map sheets
+His 1580906355613761710 "print all of these": started CUPS (disabled by default), printed on HP_M236dw (192.168.1.176): the term-list PDF (job 2) and both map photos fit-to-page A4 (jobs 3, 4), all completed 12:18 CET. He then asked to crop to just the maps, but the photos had already printed; before a reprint he said "Its good like this", so no reprint. CUPS stopped again (back to its default).
