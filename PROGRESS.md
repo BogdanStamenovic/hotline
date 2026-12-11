@@ -17078,3 +17078,6 @@ He sent "Pojmovi Srbije - nema karta.pdf" (2-page gymnasium year-3 blank-map ter
 
 ### 2026-12-11 — printed the blank-map sheets
 His 1580906355613761710 "print all of these": started CUPS (disabled by default), printed on HP_M236dw (192.168.1.176): the term-list PDF (job 2) and both map photos fit-to-page A4 (jobs 3, 4), all completed 12:18 CET. He then asked to crop to just the maps, but the photos had already printed; before a reprint he said "Its good like this", so no reprint. CUPS stopped again (back to its default).
+
+### 2026-12-11 — pm-release-race verdict: KILL
+Wake prr-verdict: report_2026-12-11 hit 4 primary days, KILL (median t_detect 67.8s, $0/event, 2 wrong + 2 unparsed). Session 88551f04 not resumable (no transcript or record), so I published the final page myself: https://claude.ai/artifact/B5HVusaVy2oDkQ58rJgR2j; filed in KB; HANDOFF updated (pm-release-race 6018834, pushed). Oracle at T+2s about $286/event. Asked whether to stop prr-rec.service and the prr-weekly wake.
