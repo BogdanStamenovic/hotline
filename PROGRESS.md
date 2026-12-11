@@ -17086,3 +17086,4 @@ Stopped on his verified "stop them" (1580978502503768065): prr-rec.service disab
 
 ### 2026-12-11 — usage review requested
 His verified 1580982770535239732. Woke usage-review with a warrant: fresh weekly/5h utilization, top consumers by model, the Sonnet-trial verdict (12-04..~12-11), recommendations; it posts in its own channel.
+usage-review posted its review in #agent-usage-review: weekly 54% (on pace for ~85% by the reset), kinreply is 60% of 7-day spend, the Sonnet trial had 0 real runs (no verdict); it recommends sending kinreply builder subagents to Sonnet.
