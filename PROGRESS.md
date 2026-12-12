@@ -17098,3 +17098,4 @@ usage-review edited CLAUDE.md §2 on his verified 1580984234271834157 (workers p
 - Confirmed to innovnation-89; posted to Discord.
 - 01:0x CET 12-12: Bogdan 1581098932828901427 (verified) "get me a new manager": spawned manager-25 via operator/new-manager.sh (Opus, ~/data/manager-25, hl-manager-25, blank seed, warrant). Registered, waiting in #agent-manager-25. Root 1.6G free.
 - 12-12: wrote morning-brief note (/mnt/offload/morning-brief/briefs/2026-12-12/inbox/hotline-80/note.md; warrant 1579689645497655307, same as prior days): done items plus 3 open decisions (root cleanup, provenance builder, paused duty state).
+- 12-12 device sweep: 69 duties, 56 verified, 1 contradicted (camhub-go2rtc, deliberate), 11 unknown (arch 6, cbrain1 4, hy350 1, phone 1; kept), 1 unprobed. Unclaimed: flatpak-session-helper, gpg-agent@etc-pacman.d-gnupg (socket-activated), not claimed. Root 1.5G, offload 22G. Posted.
