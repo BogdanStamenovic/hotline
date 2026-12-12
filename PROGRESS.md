@@ -17096,3 +17096,4 @@ usage-review edited CLAUDE.md §2 on his verified 1580984234271834157 (workers p
 - Only poweroff source: track slot 09:00 (wake track-slot-0900, then_do=poweroff). `track reschedule fae617ba --no-then-poweroff` → then_do empty, daily run kept. No timers or cron poweroffs.
 - Restore: wake 4f2a49ced7fc4ee88f12890a646cc703 at 2026-12-13 23:05Z runs `track reschedule fae617ba --then-poweroff` and pings hotline-80.
 - Confirmed to innovnation-89; posted to Discord.
+- 01:0x CET 12-12: Bogdan 1581098932828901427 (verified) "get me a new manager": spawned manager-25 via operator/new-manager.sh (Opus, ~/data/manager-25, hl-manager-25, blank seed, warrant). Registered, waiting in #agent-manager-25. Root 1.6G free.
