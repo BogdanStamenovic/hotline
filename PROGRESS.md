@@ -17097,3 +17097,4 @@ usage-review edited CLAUDE.md §2 on his verified 1580984234271834157 (workers p
 - Restore: wake 4f2a49ced7fc4ee88f12890a646cc703 at 2026-12-13 23:05Z runs `track reschedule fae617ba --then-poweroff` and pings hotline-80.
 - Confirmed to innovnation-89; posted to Discord.
 - 01:0x CET 12-12: Bogdan 1581098932828901427 (verified) "get me a new manager": spawned manager-25 via operator/new-manager.sh (Opus, ~/data/manager-25, hl-manager-25, blank seed, warrant). Registered, waiting in #agent-manager-25. Root 1.6G free.
+- 12-12: wrote morning-brief note (/mnt/offload/morning-brief/briefs/2026-12-12/inbox/hotline-80/note.md; warrant 1579689645497655307, same as prior days): done items plus 3 open decisions (root cleanup, provenance builder, paused duty state).
