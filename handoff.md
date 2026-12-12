@@ -1,3 +1,5 @@
+> **2026-12-12 23:20 CET: BACK from game mode, return checklist DONE.** govvpn up (by hand: govvpn-watch relogin misses the `❯` prompt), govvpn-ka running, innovnation-2b/-89 woken with warrant 1581415524896735415, 2b needs his portal login. Poweroff hold to wake 69bf0b2d (12-19 23:05Z). Root 1.5G free.
+
 > **2026-12-12 ~22:05 CET: GAME MODE on.** His verified 1581415524896735415 (channel 1541610683240554527): "I need everythinhg paused we going into gaming mode and then when the pc comes back to arch i want everything fully runnning".
 > **ON RETURN, in this order:**
 > 1. **govvpn**: restart tmux `govvpn` (`~/govvpn/connect` via docker-use; it asks for the SMS password, `~/.claude/bin/govvpn-watch` sends it) and `govvpn-ka` keepalive. Verify SOCKS 127.0.0.1:1080 and curl to the platform (301).
