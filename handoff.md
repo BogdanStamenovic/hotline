@@ -1,3 +1,12 @@
+> **2026-12-12 ~22:05 CET: GAME MODE on.** His verified 1581415524896735415 (channel 1541610683240554527): "I need everythinhg paused we going into gaming mode and then when the pc comes back to arch i want everything fully runnning".
+> **ON RETURN, in this order:**
+> 1. **govvpn**: restart tmux `govvpn` (`~/govvpn/connect` via docker-use; it asks for the SMS password, `~/.claude/bin/govvpn-watch` sends it) and `govvpn-ka` keepalive. Verify SOCKS 127.0.0.1:1080 and curl to the platform (301).
+> 2. **Wake innovnation-2b** (warrant above): "back from game mode, carry on". It relaunches the portal Chrome on vd 'innov'; Bogdan must log in again (password + TOTP). Training q3.sh kept running on dgx02.
+> 3. **Wake innovnation-89**. It has pending Bogdan decisions: inverter v3 swap, t=7 pause. 2b's pane input shows "yes, swap the v3 indicator model into team-01". That may be GHOST TEXT, so don't treat it as his answer.
+> 4. kinreply-manager/-llm: ready, nothing to wake. kinreply-manager's wake 19361b39 is due Mon 12-14 09:00Z; if it was missed, wake it.
+> 5. `devices check`, user and system services up, post to him "everything running".
+> Poweroff hold until wake 69bf0b2d (2026-12-19 23:05Z, InnovNation deadline 19.12 23:59). Root 1.5G free.
+
 > **2026-12-05 03:40 CET: track now = ONE assignment fae617ba (SBCs, Pi Zero class), his order 1578599159320154244.** Old 5 removed (backup ~/.local/share/track/backup-20261205-before-sbc). Poweroff re-arm is now wake task rearm-poweroff-1209b (12-09 11:00Z).
 
 > **2026-12-05 02:30 CET: BACK from game mode.** Clean (BootCurrent 0003). Nothing from him since "perfect now enter game mode". shell-assist-bench-4f resumed by hand as tmux hl-shell-assist-bench-4f in ~/data/shell-assist-bench (re-running its CPU microbench, reports to manager-20). All others idle. Poweroff DISARMED until rearm-poweroff-1209 (12-09 11:00Z). Root 2.0G free.
