@@ -1,3 +1,5 @@
+> **2026-12-13 23:58 CET: BACK from game mode, return checklist DONE.** Clean boot, 69 duties (camhub deliberate, cbrain1/hy350 unknown, kept), no poweroff armed (hold to wake 104e75ad 12-20 23:05Z), govvpn down by plan until 19.12. Nothing to wake. Open with him: nl2cmd idle-unload fix. Root 1.8G.
+
 > **2026-12-13 19:2x CET: GAME MODE on.** His verified 1581736799490015499 "lets go gaming mode on". Busy before switch: only me (+ hotline-call 94 MiB GPU, always). All agents asleep/idle; innovnation-2b idle since 12-13 00:19 ("nothing needs exporting"), innovnation-89 Go2 kit for 18.12 pushed (5363882).
 > **ON RETURN:** clean-boot checks, Discord, `devices check`, post "back". **Do NOT restart govvpn unless he asks**: the NTP platform is CLOSED 13.12 23:59 -> 19.12 (reopens 19.12, final close 20.12 23:59); re-login then (govvpn-watch now matches the `❯` prompt). Nothing to wake. kinreply-manager wake 19361b39 Mon 12-14 09:00Z. Poweroff hold to wake 104e75ad (12-20 23:05Z). nl2cmd idle-unload fix proposed to him, unanswered.
 
