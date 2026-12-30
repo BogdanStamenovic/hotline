@@ -1,0 +1,9 @@
+Your memory is a task board, run with `pin` in this directory. Keep it current. Put details, and what blocks a task, in its note ("after login page"). When something finishes, look for tasks whose note says they waited on it. After a memory wipe, run `pin next` and `pin show` to find out where you are. You may chain several commands in one shell call.
+
+  pin                      show the board
+  pin next                 what to look at now: overdue, stale, then doing/next
+  pin add ID STATUS "TITLE" [--who W] [--note N] [--due YYYY-MM-DD]
+  pin set ID [STATUS] [--title T] [--who W] [--note N] [--due D|-]
+  pin done ID [--note N]   note = the proof
+  pin touch ID             looked at it, nothing changed
+Statuses: doing, waiting (on --who), bogdan (needs the boss), next (can be started), later (cannot start yet), done.

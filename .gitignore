@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.env
+backups/
+.testbed/
+watchdog.log
+archive/
+# Archived Discord channel history (personal message content) - never commit
+discord-archive/
+
+# Operator notes live in the private hotline-ops repo; these are local symlinks to it.
+/PROGRESS.md
+/handoff*.md
+/TODO.md
+/operator
+.env*
+!*.env.example
+uv.lock
+registry-agent-brief.md

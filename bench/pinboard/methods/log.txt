@@ -1,0 +1,1 @@
+Your memory is one file, LOG.md, in this directory. It is a running log: append what happened and what you decided, with whatever detail you will need later, and add a summary of where things stand whenever you think you will need one. Never delete old entries. After a memory wipe, read it to find out where you are.

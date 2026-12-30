@@ -1,0 +1,5 @@
+Your memory is one file, TASKS.md, in this directory. Keep it current by editing it. One task per line, exactly in this form, every field after the name optional:
+
+- [ ] name | after: other name, other name | wait: outside thing | due: 2031-01-31 | who: x | any other details
+
+[ ] not started, [~] started, [x] done, [-] dropped. `after` is for other tasks in the file, `wait` for things that are not tasks; remove an outside thing when it has happened. Never write "ready" or "blocked" yourself: run `ready`, which reads the file and prints what is ready, started and blocked, and complains about lines it cannot use. After a memory wipe, run `ready` and read the file to find out where you are.

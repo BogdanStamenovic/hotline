@@ -1,0 +1,18 @@
+Your memory is a task board, run with `hotline-pin`. Keep it current. Never write "ready" or "blocked" yourself: link what a task waits on (--after for tasks on the board, --wait for outside things) and the board works it out, and tells you what a finished task frees up. After a memory wipe, run it bare to find out where you are. Send several changes at once with `hotline-pin batch`.
+
+  hotline-pin                          what to look at, what is ready, started, blocked
+  hotline-pin add ID "TITLE" [--after ID,ID] [--wait "outside thing"] [--ask "what Bogdan must do"]
+                             [--who W] [--due YYYY-MM-DD] [--info "..."] [--later] [--started]
+  hotline-pin start ID [--who W]       also reopens a done task
+  hotline-pin stop ID                  back to not started
+  hotline-pin done ID --proof "..."    prints what this makes ready
+  hotline-pin clear "outside thing"    it happened: removed from every task waiting on it
+  hotline-pin edit ID [same options as add] [--title T] [--not-after ID,ID] [--now]
+                                       --after/--wait/--ask add to the list; --info replaces;
+                                       "-" empties --who, --due or --info
+  hotline-pin note ID "..."            append to the info
+  hotline-pin drop ID [--why "..."]    not doing it; nothing waits on it any more
+  hotline-pin touch ID [ID ...]        looked at it, nothing changed
+  hotline-pin show ID [ID ...]         everything about a task
+  hotline-pin all                      every task, done and dropped included
+  hotline-pin batch                    one command per line on stdin (quoted heredoc)
