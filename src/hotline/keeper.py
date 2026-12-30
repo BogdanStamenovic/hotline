@@ -50,7 +50,7 @@ SUMMARY_ASK = (
     "Bogdan just made you a keeper: a standing agent he will come back to, exempt "
     "from retention. Write a summary of your work now -- what you were asked to do, "
     "what you did and found, where things stand, and what is open -- as a handoff "
-    "file in your working directory (HANDOFF.md or the repo's handoff convention), "
+    "file in ~/data/agent-notes/<repo>/ (private; never in the project repo), "
     "then post a short version of it in your own channel with hotline-say."
 )
 
